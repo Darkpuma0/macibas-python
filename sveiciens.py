@@ -18,6 +18,21 @@ kursors.execute(
     (vards, gadi)
 )
 savienojums.commit()
+kursors.execute("SELECT id, vards, vecums FROM cilveki")
+visi_cilveki=kursors.fetchall()
+
+print("\n--- Visi saglabātie lietotāji---")
+for rinda in visi_cilveki:
+    print(f"ID: {rinda[0]} | Vārds: {rinda[1]} | Vecums: {rinda[2]}")
+
+kursors.execute("SELECT id, vards, vecums FROM cilveki WHERE vecums >=18")
+pingadigie= kursors.fetchall()
+
+print ("\n--- Pilngadīgie (18+) ---")
+for rinda in pingadigie:
+    print(f"ID: {rinda[0]} | Vārds: {rinda[1]} | Vecums: {rinda[2]}")
+
 savienojums.close()
 
 print("Dati ir saglabāti datu bāzē 'lietotaji.db'")
+
