@@ -25,7 +25,23 @@ def paradit_pilngadigos(kursors):
     print ("\n--- Pilngadīgie (18+) ---")
     for rinda in pingadigie:
         print(f"ID: {rinda[0]} | Vārds: {rinda[1]} | Vecums: {rinda[2]}")
-
+def meklet_pec_vardakurs(kursors, meklejamias_vards,):
+    kursors.execute("SELECT id, vards, vecums FROM cilveki WHERE vards = ?",
+        (meklejamias_vards,)
+        )
+    atrastie= kursors.fetchall()
+    print(f"\n--- Meklēšana pēc vārda '{meklejamias_vards}' ---")
+    if not atrastie:
+        print("Nav atrasts neviens lietotājs ar šo vārdu.")
+    else:
+        for rinda in atrastie:
+            print(f"ID: {rinda[0]} | Vārds: {rinda[1]} | Vecums: {rinda[2]}")
+def dzest_pec_id(kursors, ieraksta_id):
+    kursors.execute("DELETE FROM cilveki WHERE id = ?", (ieraksta_id,))
+    if kursors.rowcount>0:
+        print(f"\niearkats ar ID {ieraksta_id} ir dzēsts.")
+    else:
+        print(f"\niearkats ar ID {ieraksta_id} netika atrasts.")
 def main():
     vards= input("Kā tevi sauc? : ")
     gadi = int(input("Cik tev gadu?: "))
@@ -41,6 +57,14 @@ def main():
     paradit_visus(kursors)
     paradit_pilngadigos(kursors)
 
+    meklet = input("\nIevadi vārdu, kuru vēlies meklēt: ")
+    meklet_pec_vardakurs(kursors, meklet)
+
+    dzest = input("\nIevadi IDDD, ko dzēst ( vai spied Enter, lai izlaistu): ")
+    if dzest:
+        dzest_pec_id(kursors, int(dzest))
+        savienojums.commit()
+        paradit_visus(kursors)
     savienojums.close()
 
     print("Dati ir saglabāti datu bāzē 'lietotaji.db'")
